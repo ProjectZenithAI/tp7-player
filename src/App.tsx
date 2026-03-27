@@ -324,7 +324,7 @@ export default function TP7Recorder() {
   // Cache to store decoded buffers by filename
   const loadedBuffersRef = useRef<Record<string, AudioBuffer>>({});
   
-  const requestRef = useRef<number>();
+  const requestRef = useRef<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const waveformCanvasRef = useRef<HTMLCanvasElement>(null);
   const eqCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -340,11 +340,11 @@ export default function TP7Recorder() {
   useEffect(() => { zenLyricsOpenRef.current = isZenLyricsOpen; }, [isZenLyricsOpen]);
 
   // -- Media Session Action Refs --
-  const togglePlayRef = useRef<() => void>();
-  const nextTrackRef = useRef<() => void>();
-  const previousTrackRef = useRef<() => void>();
-  const seekRef = useRef<(amount: number) => void>();
-  const seekToAbsoluteRef = useRef<(time: number) => void>();
+const togglePlayRef = useRef<(() => void) | null>(null);
+const nextTrackRef = useRef<(() => void) | null>(null);
+const previousTrackRef = useRef<(() => void) | null>(null);
+const seekRef = useRef<((amount: number) => void) | null>(null);
+const seekToAbsoluteRef = useRef<((time: number) => void) | null>(null);
 
   // Inject hidden scrollbar styles for Zen Lyrics
   useEffect(() => {
@@ -902,7 +902,7 @@ export default function TP7Recorder() {
     osc.start(); osc.stop(audioContext.currentTime + 0.1);
   }, [audioContext]);
 
-  const startAudio = useCallback((bufferOverride?: AudioBuffer) => {
+  const startAudio = useCallback((bufferOverride?: AudioBuffer | null) => {
     if (!audioContext || !nodesRef.current) return;
     if (audioContext.state === 'suspended') audioContext.resume();
     
