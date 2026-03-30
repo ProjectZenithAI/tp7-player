@@ -385,14 +385,13 @@ export default function TP7Recorder() {
   const shuffleHistoryRef = useRef<number[]>([]);
   const silentAudioRef = useRef<HTMLAudioElement>(null);
   
-  // Strict Vercel Types Requested
-  const requestRef = useRef<number | null>(null);
+  // Strict Vercel Types Requestedconst requestRef = useRef<number | null>(null);
   const togglePlayRef = useRef<(() => void) | null>(null);
   const nextTrackRef = useRef<(() => void) | null>(null);
   const previousTrackRef = useRef<(() => void) | null>(null);
   const seekRef = useRef<((amount: number) => void) | null>(null);
-  const seekToAbsoluteRef = useRef<((time: number) => void) | null>(null);  
-    
+  const seekToAbsoluteRef = useRef<((time: number) => void) | null>(null);
+  
   const loadedBuffersRef = useRef<Record<string, AudioBuffer>>({});
   
   const containerRef = useRef<HTMLDivElement>(null);
@@ -1548,7 +1547,7 @@ export default function TP7Recorder() {
       {/* Toggle Zen Mode Button (Fixed Bottom Right) */}
       <button 
           onClick={() => { setIsZenMode(true); playClickSound(800, 'high'); }} 
-          className={`fixed bottom-8 right-8 z-50 bg-[#222] text-white p-4 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-110 transition-all duration-500 flex items-center justify-center cursor-pointer group ${isZenMode ? 'opacity-0 pointer-events-none translate-y-10' : 'opacity-100 translate-y-0'}`}
+          className={`fixed bottom-8 right-8 z-[500] bg-[#222] text-white p-4 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.3)] hover:scale-110 transition-all duration-500 flex items-center justify-center cursor-pointer group ${isZenMode ? 'opacity-0 pointer-events-none translate-y-10' : 'opacity-100 pointer-events-auto translate-y-0'}`}
       >
           <Radio size={20} className="group-hover:animate-pulse text-[#ff4d00]" />
       </button>
