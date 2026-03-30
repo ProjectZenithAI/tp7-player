@@ -386,6 +386,7 @@ export default function TP7Recorder() {
   const silentAudioRef = useRef<HTMLAudioElement>(null);
   
   // Strict Vercel Types Requestedconst requestRef = useRef<number | null>(null);
+  const requestRef = useRef<number | null>(null);
   const togglePlayRef = useRef<(() => void) | null>(null);
   const nextTrackRef = useRef<(() => void) | null>(null);
   const previousTrackRef = useRef<(() => void) | null>(null);
