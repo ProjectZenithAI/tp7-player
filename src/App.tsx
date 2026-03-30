@@ -387,12 +387,12 @@ export default function TP7Recorder() {
   
   // Strict Vercel Types Requested
   const requestRef = useRef<number | null>(null);
-  const togglePlayRef = useRef<() => void>();
-  const nextTrackRef = useRef<() => void>();
-  const previousTrackRef = useRef<() => void>();
-  const seekRef = useRef<(amount: number) => void>();
-  const seekToAbsoluteRef = useRef<(time: number) => void>();
-  
+  const togglePlayRef = useRef<(() => void) | null>(null);
+  const nextTrackRef = useRef<(() => void) | null>(null);
+  const previousTrackRef = useRef<(() => void) | null>(null);
+  const seekRef = useRef<((amount: number) => void) | null>(null);
+  const seekToAbsoluteRef = useRef<((time: number) => void) | null>(null);  
+    
   const loadedBuffersRef = useRef<Record<string, AudioBuffer>>({});
   
   const containerRef = useRef<HTMLDivElement>(null);
